@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>给你的专属小美好 ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            padding: 20px;
+        }
+
+        /* 密码弹窗样式 */
+        .lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .lock-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 35px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .lock-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .lock-input:focus {
+            border-color: #74b9ff;
+        }
+
+        .lock-btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(116, 185, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .lock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(116, 185, 255, 0.4);
+        }
+
+        .error-tip {
+            color: #ff4757;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* 祝福卡片样式 */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 35px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        #text {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.9;
+            min-height: 80px;
+            margin-bottom: 40px;
+            transition: all 0.4s;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(116, 185, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(116, 185, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 密码锁弹窗 -->
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-card">
+            <div class="lock-title">🔒 请输入密码解锁</div>
+            <input type="password" class="lock-input" id="pwdInput" placeholder="请输入密码">
+            <button class="lock-btn" onclick="checkPwd()">解锁</button>
+            <div class="error-tip" id="errorTip">密码错误，请重试</div>
+        </div>
+    </div>
+
+    <!-- 祝福内容卡片 -->
+    <div class="card" id="contentCard">
+        <div class="title">愿你温柔且坚定 ✨</div>
+        <div id="text">愿你平安喜乐，万事顺意，岁岁无忧。</div>
+        <button class="btn" onclick="change()">换一句祝福</button>
+    </div>
+
+    <script>
+        // 正确密码：Ahui
+        const CORRECT_PWD = "Ahui";
+
+        // 密码验证函数
+        function checkPwd() {
+            const input = document.getElementById("pwdInput").value.trim();
+            const errorTip = document.getElementById("errorTip");
+            const lockScreen = document.getElementById("lockScreen");
+            const contentCard = document.getElementById("contentCard");
+
+            if (input === CORRECT_PWD) {
+                // 密码正确，隐藏锁，显示内容
+                lockScreen.style.display = "none";
+                contentCard.style.display = "block";
+            } else {
+                // 密码错误，提示
+                errorTip.style.display = "block";
+                document.getElementById("pwdInput").value = "";
+            }
+        }
+
+        // 按回车键也能解锁
+        document.getElementById("pwdInput").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                checkPwd();
+            }
+        });
+
+        // 祝福文案数组
+        const texts = [
+            "愿你平安喜乐，万事顺意，岁岁无忧。",
+            "生活明朗，万物可爱，未来可期。",
+            "愿你眼里有光，心中有爱，一路春暖花开。",
+            "慢慢变好，慢慢优秀，慢慢成为自己喜欢的样子。",
+            "愿你所有快乐，无需假装；此生尽兴，赤诚善良。",
+            "日子清欢，前途明亮，万事皆可期待。",
+            "愿你被世界温柔以待，永远开心自在。",
+            "保持热爱，奔赴山海，永远自由如风。"
+        ];
+
+        // 换祝福函数
+        function change() {
+            let randomText = texts[Math.floor(Math.random() * texts.length)];
+            document.getElementById("text").innerText = randomText;
+        }
+    </script>
+</body>
+</html>
